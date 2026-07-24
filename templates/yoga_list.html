@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yoga Exercises | YogaLife</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef8f3;
+            color: #244d40;
+        }
+
+        nav {
+            background: #2e8b70;
+            padding: 20px 8%;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .container {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #246b55;
+        }
+
+        .yoga-cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px #cbded5;
+        }
+
+        .emoji {
+            font-size: 60px;
+        }
+
+        .card h2 {
+            color: #2e8b70;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🧘‍♀️ YogaLife</h2>
+
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'yoga' %}">Yoga</a>
+    <a href="{% url 'bmi' %}">BMI</a>
+    <a href="{% url 'wellness' %}">Wellness</a>
+</nav>
+
+<div class="container">
+
+    <h1>Explore Yoga 🧘‍♀️</h1>
+
+    <p>
+        Practice yoga regularly to improve your body, mind and overall wellness.
+    </p>
+
+    <div class="yoga-cards">
+
+        <div class="card">
+            <div class="emoji">🧘</div>
+            <h2>Mountain Pose</h2>
+            <p><b>Duration:</b> 5 Minutes</p>
+            <p>Improves posture, balance and concentration.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌳</div>
+            <h2>Tree Pose</h2>
+            <p><b>Duration:</b> 5 Minutes</p>
+            <p>Improves balance and strengthens the legs.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐍</div>
+            <h2>Cobra Pose</h2>
+            <p><b>Duration:</b> 10 Minutes</p>
+            <p>Strengthens the back and improves flexibility.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🙏</div>
+            <h2>Child's Pose</h2>
+            <p><b>Duration:</b> 5 Minutes</p>
+            <p>Helps relax the body and reduce stress.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wellness Tracker | YogaLife</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef8f3;
+            color: #244d40;
+        }
+
+        nav {
+            background: #2e8b70;
+            padding: 20px 8%;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .container {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .wellness-box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #cbded5;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 14px;
+            margin: 10px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #2e8b70;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🧘‍♀️ YogaLife</h2>
+
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'yoga' %}">Yoga</a>
+    <a href="{% url 'bmi' %}">BMI</a>
+    <a href="{% url 'wellness' %}">Wellness</a>
+</nav>
+
+<div class="container">
+
+    <h1>📊 Daily Wellness Tracker</h1>
+
+    <p>Track your daily healthy habits and take care of your wellness.</p>
+
+    <div class="wellness-box">
+
+        <input type="number" id="yoga" placeholder="Yoga Duration (minutes)">
+
+        <input type="number" id="water" placeholder="Water Intake (litres)">
+
+        <input type="number" id="sleep" placeholder="Sleep Hours">
+
+        <select id="mood">
+            <option value="">Select Your Mood</option>
+            <option>😊 Happy</option>
+            <option>😌 Relaxed</option>
+            <option>😔 Sad</option>
+            <option>😫 Stressed</option>
+        </select>
+
+        <br>
+
+        <button onclick="saveWellness()">Save Today's Progress</button>
+
+        <div id="message"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function saveWellness() {
+
+    let yoga = document.getElementById("yoga").value;
+    let water = document.getElementById("water").value;
+    let sleep = document.getElementById("sleep").value;
+    let mood = document.getElementById("mood").value;
+
+    if (yoga === "" || water === "" || sleep === "" || mood === "") {
+
+        document.getElementById("message").innerHTML =
+            "Please fill in all the details.";
+
+        return;
+    }
+
+    document.getElementById("message").innerHTML =
+        "✅ Today's wellness progress saved successfully!<br><br>" +
+        "🧘 Yoga: " + yoga + " minutes<br>" +
+        "💧 Water: " + water + " litres<br>" +
+        "😴 Sleep: " + sleep + " hours<br>" +
+        "😊 Mood: " + mood;
+}
+
+</script>
+
+</body>
+</html>
